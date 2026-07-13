@@ -1,0 +1,22 @@
+name: "Keyhound Secret Scan"
+description: "Block hardcoded secrets, weak JWT secrets, private keys and unsafe TLS from reaching your default branch."
+author: "Keyhound"
+branding:
+  icon: "shield"
+  color: "blue"
+inputs:
+  paths:
+    description: "Comma-separated globs to scan (default: whole repo, minus vendored dirs)."
+    required: false
+    default: ""
+  min-secret-length:
+    description: "Secrets shorter than this are flagged as weak."
+    required: false
+    default: "16"
+  fail-on:
+    description: "Minimum severity that fails the build: error | warning | none."
+    required: false
+    default: "error"
+runs:
+  using: "node20"
+  main: "index.js"
